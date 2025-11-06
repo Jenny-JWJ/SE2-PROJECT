@@ -1,0 +1,2065 @@
+{
+	"info": {
+		"_postman_id": "c4de046b-f059-42ab-9c5b-dcc296992743",
+		"name": "Students and Companies Polimi",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17534101"
+	},
+	"item": [
+		{
+			"name": "Register a Student",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"example10@student.com\",\r\n    \"password\": \"studentpassword123$\",\r\n    \"fullName\": \"John Doe\",\r\n    \"gender\": \"Male\",\r\n    \"phoneNumber\": \"+39123456789\",\r\n    \"aboutYou\": \"Student looking for an internship\",\r\n    \"address\": \"Street 123, Milan, Italy\",\r\n    \"university\": \"Politecnico di Milano\",\r\n    \"personalEmail\": \"example@personal.com\",\r\n    \"attributes\": \"Software Engineer, Python, NodeJs, React, JavaScript, Italian, English\",\r\n    \"cv\": \"https://www.cv.com/link\",\r\n    \"role\": 2 // Role is 1 for admin, 2 for student, 3 for company, 4 for university\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/auth/email/register",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"email",
+						"register"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Register a Student",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"example10@student.com\",\r\n    \"password\": \"studentpassword123$\",\r\n    \"fullName\": \"John Doe\",\r\n    \"gender\": \"Male\",\r\n    \"phoneNumber\": \"+39123456789\",\r\n    \"aboutYou\": \"Student looking for an internship\",\r\n    \"address\": \"Street 123, Milan, Italy\",\r\n    \"university\": \"Politecnico di Milano\",\r\n    \"personalEmail\": \"example@personal.com\",\r\n    \"attributes\": \"Software Engineer, Python, NodeJs, React, JavaScript, Italian, English\",\r\n    \"cv\": \"https://www.cv.com/link\",\r\n    \"role\": 2 // Role is 1 for admin, 2 for student, 3 for company, 4 for university\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/auth/email/register",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"email",
+								"register"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Login a User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var res = pm.response.json();\r",
+							"pm.environment.set('token', res.token);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"example29@company.com\",\r\n  \"password\": \"companypassword123$\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/auth/email/login",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"email",
+						"login"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Login a User",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"contact@techcorp.com\",\r\n  \"password\": \"secret\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/auth/email/login",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"email",
+								"login"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"refreshToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSWQiOjE0LCJoYXNoIjoiYTc5ZGVmMzYzNmVhOWQ1NjY0NmQ3Mjc4NjJmZThjZjI4YWZlNGRlMGQ0MjMzOTE1MmE1Y2Y5ZmUzMDUwNWViNyIsImlhdCI6MTczNzgzMTA1MCwiZXhwIjoyMDUzMTkxMDUwfQ.OW-L6Dm6OebduTy8qeDF9BETiJlKOe1SyK100Jit8ws\",\r\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwicm9sZSI6eyJpZCI6MywibmFtZSI6IkNvbXBhbnkiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjoxNCwiaWF0IjoxNzM3ODMxMDUwLCJleHAiOjE3Mzc4MzE5NTB9.H3WZg0ieOBdu38HWmeYot0sskOgXRExXHQZkc0njMx0\",\r\n    \"tokenExpires\": 1737831950702,\r\n    \"user\": {\r\n        \"image\": null,\r\n        \"id\": 9,\r\n        \"email\": \"example29@company.com\",\r\n        \"provider\": \"email\",\r\n        \"fullName\": \"Software Systems\",\r\n        \"role\": {\r\n            \"id\": 3,\r\n            \"name\": \"Company\",\r\n            \"__entity\": \"RoleEntity\"\r\n        },\r\n        \"status\": {\r\n            \"id\": 2,\r\n            \"name\": \"Inactive\",\r\n            \"__entity\": \"StatusEntity\"\r\n        },\r\n        \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n        \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n        \"deletedAt\": null,\r\n        \"gender\": null,\r\n        \"phoneNumber\": \"+39123456789\",\r\n        \"aboutYou\": null,\r\n        \"address\": \"Street 123, Milan, Italy\",\r\n        \"university\": null,\r\n        \"personalEmail\": null,\r\n        \"attributes\": null\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Logged User Details",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwicm9sZSI6eyJpZCI6MywibmFtZSI6IkNvbXBhbnkiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjoxNCwiaWF0IjoxNzM3ODMxMDUwLCJleHAiOjE3Mzc4MzE5NTB9.H3WZg0ieOBdu38HWmeYot0sskOgXRExXHQZkc0njMx0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/api/v1/auth/me",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"me"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Logged User Details",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/v1/auth/me",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"me"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"image\": null,\r\n    \"id\": 9,\r\n    \"email\": \"example29@company.com\",\r\n    \"provider\": \"email\",\r\n    \"fullName\": \"Software Systems\",\r\n    \"role\": {\r\n        \"id\": 3,\r\n        \"name\": \"Company\",\r\n        \"__entity\": \"RoleEntity\"\r\n    },\r\n    \"status\": {\r\n        \"id\": 2,\r\n        \"name\": \"Inactive\",\r\n        \"__entity\": \"StatusEntity\"\r\n    },\r\n    \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n    \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n    \"deletedAt\": null,\r\n    \"gender\": null,\r\n    \"phoneNumber\": \"+39123456789\",\r\n    \"aboutYou\": null,\r\n    \"address\": \"Street 123, Milan, Italy\",\r\n    \"university\": null,\r\n    \"personalEmail\": null,\r\n    \"attributes\": null\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Upload CV",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "///wsl.localhost/Ubuntu/home/user/RojasJinLe/DeliveryFolder/DDv3.pdf"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/files/upload",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"files",
+						"upload"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Upload CV",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Users/fesar/OneDrive/Documents/imaging/cursos/SWEng 2/DD1_example.pdf"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/files/upload",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"files",
+								"upload"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"file\": {\r\n        \"path\": \"/api/v1/files/9ce36051f7b63fb933e51.pdf\",\r\n        \"id\": \"0fa874a2-3d56-40a5-89d7-8e07bf5b7d63\"\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Add CV to Student",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"curriculum\": \"4a4e8fae-ca5a-4093-b0d2-53c33a7a0738\" \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/users/9",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"9"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Add CV to Student",
+					"originalRequest": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"curriculum\": \"4a4e8fae-ca5a-4093-b0d2-53c33a7a0738\" \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/users/9",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"9"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"id\": 9,\r\n    \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n    \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n    \"deletedAt\": null\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Register a Company",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"example38@company.com\",\r\n    \"password\": \"companypassword123$\",\r\n    \"fullName\": \"Software Systems\",\r\n    \"phoneNumber\": \"+39123456789\",\r\n    \"address\": \"Street 123, Milan, Italy\",\r\n    \"image\": \"https://www.strunkmedia.com/the-essentials-of-good-quality-logo-design-for-a-new-business/bigstock-221516158/\",\r\n    \"role\": 3 // Role is 1 for admin, 2 for student, 3 for company, 4 for university\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/auth/email/register",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"email",
+						"register"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Register a Company",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"example27@company.com\",\r\n    \"password\": \"companypassword123$\",\r\n    \"fullName\": \"Software Systems\",\r\n    \"phoneNumber\": \"+39123456789\",\r\n    \"address\": \"Street 123, Milan, Italy\",\r\n    \"image\": \"https://www.strunkmedia.com/the-essentials-of-good-quality-logo-design-for-a-new-business/bigstock-221516158/\",\r\n    \"role\": 3 // Role is 1 for admin, 2 for student, 3 for company, 4 for university\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/auth/email/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"email",
+								"register"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Register a University",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"example30@company.com\",\r\n    \"password\": \"companypassword123$\",\r\n    \"fullName\": \"Politecnico di Milano\",\r\n    \"phoneNumber\": \"+39123456789\",\r\n    \"address\": \"Street 123, Milan, Italy\",\r\n    \"image\": \"https://www.strunkmedia.com/the-essentials-of-good-quality-logo-design-for-a-new-business/bigstock-221516158/\",\r\n    \"role\": 4 // Role is 1 for admin, 2 for student, 3 for company, 4 for university\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/auth/email/register",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"email",
+						"register"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Register a Company",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"example27@company.com\",\r\n    \"password\": \"companypassword123$\",\r\n    \"fullName\": \"Software Systems\",\r\n    \"phoneNumber\": \"+39123456789\",\r\n    \"address\": \"Street 123, Milan, Italy\",\r\n    \"image\": \"https://www.strunkmedia.com/the-essentials-of-good-quality-logo-design-for-a-new-business/bigstock-221516158/\",\r\n    \"role\": 3 // Role is 1 for admin, 2 for student, 3 for company, 4 for university\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/auth/email/register",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"email",
+								"register"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Create an Internship",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwicm9sZSI6eyJpZCI6MywibmFtZSI6IkNvbXBhbnkiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjoyLCJpYXQiOjE3MzcyMDM2MTYsImV4cCI6MTczNzIwNDUxNn0.ZspGh4yCqyz1PvUG7ucefU45nQNlmCB2SjbMGjNTQ60",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"company\": {\r\n    \"id\": 9\r\n  },\r\n  \"title\": \"Software Engineering Intern\",\r\n  \"description\": \"This is an example internship description.\",\r\n  \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n  \"optionalSkills\": \"React\",\r\n  \"startDate\": \"2023-06-01\",\r\n  \"endDate\": \"2023-12-31\",\r\n  \"duration\": \"6 months\",\r\n  \"salary\": \"92,000\",\r\n  \"type\": \"Full-time\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/internships",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"internships"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Create an Internship",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"company\": {\r\n    \"id\": 6\r\n  },\r\n  \"title\": \"Software Engineering Intern\",\r\n  \"description\": \"This is an example internship description.\",\r\n  \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n  \"optionalSkills\": \"React\",\r\n  \"startDate\": \"2023-06-01\",\r\n  \"endDate\": \"2023-12-31\",\r\n  \"duration\": \"6 months\",\r\n  \"salary\": \"92,000\",\r\n  \"type\": \"Full-time\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/internships",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"internships"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"company\": {\r\n        \"image\": null,\r\n        \"id\": 9,\r\n        \"fullName\": \"Software Systems\",\r\n        \"role\": {\r\n            \"id\": 3\r\n        },\r\n        \"status\": {\r\n            \"id\": 2\r\n        },\r\n        \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n        \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n        \"deletedAt\": null,\r\n        \"gender\": null,\r\n        \"phoneNumber\": \"+39123456789\",\r\n        \"aboutYou\": null,\r\n        \"address\": \"Street 123, Milan, Italy\",\r\n        \"university\": null,\r\n        \"personalEmail\": null,\r\n        \"attributes\": null\r\n    },\r\n    \"optionalSkills\": \"React\",\r\n    \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n    \"endDate\": \"2023-12-31\",\r\n    \"startDate\": \"2023-06-01\",\r\n    \"duration\": \"6 months\",\r\n    \"salary\": \"92,000\",\r\n    \"type\": \"Full-time\",\r\n    \"description\": \"This is an example internship description.\",\r\n    \"title\": \"Software Engineering Intern\",\r\n    \"id\": \"3b8b6ed5-23cb-4675-9787-a532d296adf2\",\r\n    \"createdAt\": \"2025-01-25T17:13:59.483Z\",\r\n    \"updatedAt\": \"2025-01-25T17:13:59.483Z\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Get All Internships",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo2LCJpYXQiOjE3MzcyMDgyNDUsImV4cCI6MTczNzIwOTE0NX0.mH5i4EIrdXLr665n1HuirFVkqjWSw9a2HU1BZ_2yEgk",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/internships?page=1&limit=10",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"internships"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get All Internships",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/internships?page=1&limit=10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"internships"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"data\": [\r\n        {\r\n            \"company\": {\r\n                \"image\": null,\r\n                \"id\": 5,\r\n                \"fullName\": \"Software Systems\",\r\n                \"role\": {\r\n                    \"id\": 3,\r\n                    \"name\": \"Company\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-17T16:04:02.847Z\",\r\n                \"updatedAt\": \"2025-01-17T16:04:02.847Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": null,\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": null,\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": null,\r\n                \"personalEmail\": null,\r\n                \"attributes\": null\r\n            },\r\n            \"optionalSkills\": \"AWS, Docker\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"3a9f68e1-096b-4aef-a977-4c4bcd21b648\",\r\n            \"createdAt\": \"2025-01-17T16:04:34.188Z\",\r\n            \"updatedAt\": \"2025-01-17T16:04:34.188Z\"\r\n        },\r\n        {\r\n            \"company\": {\r\n                \"image\": null,\r\n                \"id\": 5,\r\n                \"fullName\": \"Software Systems\",\r\n                \"role\": {\r\n                    \"id\": 3,\r\n                    \"name\": \"Company\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-17T16:04:02.847Z\",\r\n                \"updatedAt\": \"2025-01-17T16:04:02.847Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": null,\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": null,\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": null,\r\n                \"personalEmail\": null,\r\n                \"attributes\": null\r\n            },\r\n            \"optionalSkills\": \"AWS, Docker\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"d5f6a24d-85e9-46a6-b5ac-394b4d3c7870\",\r\n            \"createdAt\": \"2025-01-18T11:33:49.170Z\",\r\n            \"updatedAt\": \"2025-01-18T11:33:49.170Z\"\r\n        },\r\n        {\r\n            \"company\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"optionalSkills\": \"AWS, Docker\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"f2e4741b-38fe-4ad0-85ca-5a4fa9c07ae2\",\r\n            \"createdAt\": \"2025-01-22T16:49:46.489Z\",\r\n            \"updatedAt\": \"2025-01-22T16:49:46.489Z\"\r\n        },\r\n        {\r\n            \"company\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"optionalSkills\": \"AWS, Docker\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs, Django, Docker\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"e4c7d255-2255-4fa8-93e0-e1c3127d6c43\",\r\n            \"createdAt\": \"2025-01-22T18:49:07.410Z\",\r\n            \"updatedAt\": \"2025-01-22T18:49:07.410Z\"\r\n        },\r\n        {\r\n            \"company\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"optionalSkills\": \"AWS, Docker\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"5b815dd1-a1a1-4a44-b107-c4f728584354\",\r\n            \"createdAt\": \"2025-01-22T18:49:11.294Z\",\r\n            \"updatedAt\": \"2025-01-22T18:49:11.294Z\"\r\n        },\r\n        {\r\n            \"company\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"optionalSkills\": \"Docker\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"7cb3ec5b-aed0-429b-81e3-90d3361949e3\",\r\n            \"createdAt\": \"2025-01-22T19:06:27.150Z\",\r\n            \"updatedAt\": \"2025-01-22T19:06:27.150Z\"\r\n        },\r\n        {\r\n            \"company\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"optionalSkills\": \"React\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"f960512d-8cba-45c7-b446-d2489b94b4e0\",\r\n            \"createdAt\": \"2025-01-22T19:07:00.610Z\",\r\n            \"updatedAt\": \"2025-01-22T19:07:00.610Z\"\r\n        },\r\n        {\r\n            \"company\": {\r\n                \"image\": null,\r\n                \"id\": 9,\r\n                \"fullName\": \"Software Systems\",\r\n                \"role\": {\r\n                    \"id\": 3,\r\n                    \"name\": \"Company\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n                \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": null,\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": null,\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": null,\r\n                \"personalEmail\": null,\r\n                \"attributes\": null\r\n            },\r\n            \"optionalSkills\": \"React\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"3b8b6ed5-23cb-4675-9787-a532d296adf2\",\r\n            \"createdAt\": \"2025-01-25T17:13:59.483Z\",\r\n            \"updatedAt\": \"2025-01-25T17:13:59.483Z\"\r\n        }\r\n    ],\r\n    \"hasNextPage\": false\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Apply to an Internship",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo3LCJpYXQiOjE3MzcyMTAxNDksImV4cCI6MTczNzIxMTA0OX0.qmZ8Rku_PPHBuhmLnuGaZu79Sf3MINR0U7CWWfX-T84",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"motivationText\": \"The company aligns with my profile\",\r\n  \"status\": \"Applied\",\r\n  \"internship\": {\r\n    \"id\": \"3b8b6ed5-23cb-4675-9787-a532d296adf2\"\r\n  },\r\n  \"student\": {\r\n    \"id\": 6\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/applications",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"applications"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Apply to an Internship",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"motivationText\": \"The company aligns with my profile\",\r\n  \"status\": \"Applied\",\r\n  \"internship\": {\r\n    \"id\": \"3a9f68e1-096b-4aef-a977-4c4bcd21b648\"\r\n  },\r\n  \"student\": {\r\n    \"id\": 6\r\n  }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/applications",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"applications"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"Applied\",\r\n    \"student\": {\r\n        \"image\": null,\r\n        \"id\": 6,\r\n        \"fullName\": \"John Doe\",\r\n        \"role\": {\r\n            \"id\": 2\r\n        },\r\n        \"status\": {\r\n            \"id\": 2\r\n        },\r\n        \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n        \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n        \"deletedAt\": null,\r\n        \"gender\": \"Male\",\r\n        \"phoneNumber\": \"+39123456789\",\r\n        \"aboutYou\": \"Student looking for an internship\",\r\n        \"address\": \"Street 123, Milan, Italy\",\r\n        \"university\": \"Politecnico di Milano\",\r\n        \"personalEmail\": \"example@personal.com\",\r\n        \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n    },\r\n    \"internship\": {\r\n        \"company\": {\r\n            \"image\": null,\r\n            \"id\": 9,\r\n            \"fullName\": \"Software Systems\",\r\n            \"role\": {\r\n                \"id\": 3\r\n            },\r\n            \"status\": {\r\n                \"id\": 2\r\n            },\r\n            \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n            \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": null,\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": null,\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": null,\r\n            \"personalEmail\": null,\r\n            \"attributes\": null\r\n        },\r\n        \"optionalSkills\": \"React\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"3b8b6ed5-23cb-4675-9787-a532d296adf2\",\r\n        \"createdAt\": \"2025-01-25T17:13:59.483Z\",\r\n        \"updatedAt\": \"2025-01-25T17:13:59.483Z\"\r\n    },\r\n    \"motivationText\": \"The company aligns with my profile\",\r\n    \"id\": \"880aba2e-4444-40f4-a5ca-e3dc7c001f00\",\r\n    \"createdAt\": \"2025-01-25T17:14:09.496Z\",\r\n    \"updatedAt\": \"2025-01-25T17:14:09.496Z\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Internships by Company",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo2LCJpYXQiOjE3MzcyMDgyNDUsImV4cCI6MTczNzIwOTE0NX0.mH5i4EIrdXLr665n1HuirFVkqjWSw9a2HU1BZ_2yEgk",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/internships/company/9",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"internships",
+						"company",
+						"9"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Internships by company",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/internships/company/9",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"internships",
+								"company",
+								"9"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "[\r\n    {\r\n        \"company\": {\r\n            \"cv_link\": null,\r\n            \"cv\": null,\r\n            \"image\": null,\r\n            \"id\": 9,\r\n            \"fullName\": \"Software Systems\",\r\n            \"role\": {\r\n                \"id\": 3,\r\n                \"name\": \"Company\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n            \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": null,\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": null,\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": null,\r\n            \"personalEmail\": null,\r\n            \"attributes\": null\r\n        },\r\n        \"optionalSkills\": \"React\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"3b8b6ed5-23cb-4675-9787-a532d296adf2\",\r\n        \"createdAt\": \"2025-01-25T17:13:59.483Z\",\r\n        \"updatedAt\": \"2025-01-25T17:13:59.483Z\"\r\n    },\r\n    {\r\n        \"company\": {\r\n            \"cv_link\": null,\r\n            \"cv\": null,\r\n            \"image\": null,\r\n            \"id\": 9,\r\n            \"fullName\": \"Software Systems\",\r\n            \"role\": {\r\n                \"id\": 3,\r\n                \"name\": \"Company\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n            \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": null,\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": null,\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": null,\r\n            \"personalEmail\": null,\r\n            \"attributes\": null\r\n        },\r\n        \"optionalSkills\": \"React\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"ab0d5282-47d3-4d6b-bd07-9401750a96b2\",\r\n        \"createdAt\": \"2025-01-27T14:43:52.323Z\",\r\n        \"updatedAt\": \"2025-01-27T14:43:52.323Z\"\r\n    }\r\n]"
+				}
+			]
+		},
+		{
+			"name": "Get Student Applications",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo3LCJpYXQiOjE3MzcyMTAxNDksImV4cCI6MTczNzIxMTA0OX0.qmZ8Rku_PPHBuhmLnuGaZu79Sf3MINR0U7CWWfX-T84",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"user\": {\r\n    \"id\": 6\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/applications",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"applications"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Student Applications",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"user\": {\r\n    \"id\": 6\r\n  }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/applications",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"applications"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"data\": [\r\n        {\r\n            \"status\": \"Accepted\",\r\n            \"student\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"internship\": {\r\n                \"company\": {\r\n                    \"image\": null,\r\n                    \"id\": 5,\r\n                    \"fullName\": \"Software Systems\",\r\n                    \"role\": {\r\n                        \"id\": 3,\r\n                        \"name\": \"Company\",\r\n                        \"__entity\": \"RoleEntity\"\r\n                    },\r\n                    \"status\": {\r\n                        \"id\": 2,\r\n                        \"name\": \"Inactive\",\r\n                        \"__entity\": \"StatusEntity\"\r\n                    },\r\n                    \"createdAt\": \"2025-01-17T16:04:02.847Z\",\r\n                    \"updatedAt\": \"2025-01-17T16:04:02.847Z\",\r\n                    \"deletedAt\": null,\r\n                    \"gender\": null,\r\n                    \"phoneNumber\": \"+39123456789\",\r\n                    \"aboutYou\": null,\r\n                    \"address\": \"Street 123, Milan, Italy\",\r\n                    \"university\": null,\r\n                    \"personalEmail\": null,\r\n                    \"attributes\": null\r\n                },\r\n                \"optionalSkills\": \"AWS, Docker\",\r\n                \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n                \"endDate\": \"2023-12-31\",\r\n                \"startDate\": \"2023-06-01\",\r\n                \"duration\": \"6 months\",\r\n                \"salary\": \"92,000\",\r\n                \"type\": \"Full-time\",\r\n                \"description\": \"This is an example internship description.\",\r\n                \"title\": \"Software Engineering Intern\",\r\n                \"id\": \"3a9f68e1-096b-4aef-a977-4c4bcd21b648\",\r\n                \"createdAt\": \"2025-01-17T16:04:34.188Z\",\r\n                \"updatedAt\": \"2025-01-17T16:04:34.188Z\"\r\n            },\r\n            \"motivationText\": \"The company aligns with my profile\",\r\n            \"id\": \"6bd89f54-4606-40a3-a4c4-1e00c5eb7d7e\",\r\n            \"createdAt\": \"2025-01-22T16:51:03.264Z\",\r\n            \"updatedAt\": \"2025-01-22T18:54:44.704Z\"\r\n        },\r\n        {\r\n            \"status\": null,\r\n            \"student\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"internship\": {\r\n                \"company\": {\r\n                    \"image\": null,\r\n                    \"id\": 5,\r\n                    \"fullName\": \"Software Systems\",\r\n                    \"role\": {\r\n                        \"id\": 3,\r\n                        \"name\": \"Company\",\r\n                        \"__entity\": \"RoleEntity\"\r\n                    },\r\n                    \"status\": {\r\n                        \"id\": 2,\r\n                        \"name\": \"Inactive\",\r\n                        \"__entity\": \"StatusEntity\"\r\n                    },\r\n                    \"createdAt\": \"2025-01-17T16:04:02.847Z\",\r\n                    \"updatedAt\": \"2025-01-17T16:04:02.847Z\",\r\n                    \"deletedAt\": null,\r\n                    \"gender\": null,\r\n                    \"phoneNumber\": \"+39123456789\",\r\n                    \"aboutYou\": null,\r\n                    \"address\": \"Street 123, Milan, Italy\",\r\n                    \"university\": null,\r\n                    \"personalEmail\": null,\r\n                    \"attributes\": null\r\n                },\r\n                \"optionalSkills\": \"AWS, Docker\",\r\n                \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n                \"endDate\": \"2023-12-31\",\r\n                \"startDate\": \"2023-06-01\",\r\n                \"duration\": \"6 months\",\r\n                \"salary\": \"92,000\",\r\n                \"type\": \"Full-time\",\r\n                \"description\": \"This is an example internship description.\",\r\n                \"title\": \"Software Engineering Intern\",\r\n                \"id\": \"3a9f68e1-096b-4aef-a977-4c4bcd21b648\",\r\n                \"createdAt\": \"2025-01-17T16:04:34.188Z\",\r\n                \"updatedAt\": \"2025-01-17T16:04:34.188Z\"\r\n            },\r\n            \"motivationText\": \"The company aligns with my profile\",\r\n            \"id\": \"11d2c13b-fac5-4f8c-b4fe-52844bbd9ebf\",\r\n            \"createdAt\": \"2025-01-18T13:25:39.360Z\",\r\n            \"updatedAt\": \"2025-01-18T13:25:39.360Z\"\r\n        },\r\n        {\r\n            \"status\": null,\r\n            \"student\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"internship\": {\r\n                \"company\": {\r\n                    \"image\": null,\r\n                    \"id\": 5,\r\n                    \"fullName\": \"Software Systems\",\r\n                    \"role\": {\r\n                        \"id\": 3,\r\n                        \"name\": \"Company\",\r\n                        \"__entity\": \"RoleEntity\"\r\n                    },\r\n                    \"status\": {\r\n                        \"id\": 2,\r\n                        \"name\": \"Inactive\",\r\n                        \"__entity\": \"StatusEntity\"\r\n                    },\r\n                    \"createdAt\": \"2025-01-17T16:04:02.847Z\",\r\n                    \"updatedAt\": \"2025-01-17T16:04:02.847Z\",\r\n                    \"deletedAt\": null,\r\n                    \"gender\": null,\r\n                    \"phoneNumber\": \"+39123456789\",\r\n                    \"aboutYou\": null,\r\n                    \"address\": \"Street 123, Milan, Italy\",\r\n                    \"university\": null,\r\n                    \"personalEmail\": null,\r\n                    \"attributes\": null\r\n                },\r\n                \"optionalSkills\": \"AWS, Docker\",\r\n                \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n                \"endDate\": \"2023-12-31\",\r\n                \"startDate\": \"2023-06-01\",\r\n                \"duration\": \"6 months\",\r\n                \"salary\": \"92,000\",\r\n                \"type\": \"Full-time\",\r\n                \"description\": \"This is an example internship description.\",\r\n                \"title\": \"Software Engineering Intern\",\r\n                \"id\": \"3a9f68e1-096b-4aef-a977-4c4bcd21b648\",\r\n                \"createdAt\": \"2025-01-17T16:04:34.188Z\",\r\n                \"updatedAt\": \"2025-01-17T16:04:34.188Z\"\r\n            },\r\n            \"motivationText\": \"The company aligns with my profile\",\r\n            \"id\": \"4012f473-3c43-4329-831c-dc5aa5c9f69b\",\r\n            \"createdAt\": \"2025-01-18T13:22:52.023Z\",\r\n            \"updatedAt\": \"2025-01-18T13:22:52.023Z\"\r\n        },\r\n        {\r\n            \"status\": null,\r\n            \"student\": null,\r\n            \"internship\": {\r\n                \"company\": {\r\n                    \"image\": null,\r\n                    \"id\": 5,\r\n                    \"fullName\": \"Software Systems\",\r\n                    \"role\": {\r\n                        \"id\": 3,\r\n                        \"name\": \"Company\",\r\n                        \"__entity\": \"RoleEntity\"\r\n                    },\r\n                    \"status\": {\r\n                        \"id\": 2,\r\n                        \"name\": \"Inactive\",\r\n                        \"__entity\": \"StatusEntity\"\r\n                    },\r\n                    \"createdAt\": \"2025-01-17T16:04:02.847Z\",\r\n                    \"updatedAt\": \"2025-01-17T16:04:02.847Z\",\r\n                    \"deletedAt\": null,\r\n                    \"gender\": null,\r\n                    \"phoneNumber\": \"+39123456789\",\r\n                    \"aboutYou\": null,\r\n                    \"address\": \"Street 123, Milan, Italy\",\r\n                    \"university\": null,\r\n                    \"personalEmail\": null,\r\n                    \"attributes\": null\r\n                },\r\n                \"optionalSkills\": \"AWS, Docker\",\r\n                \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n                \"endDate\": \"2023-12-31\",\r\n                \"startDate\": \"2023-06-01\",\r\n                \"duration\": \"6 months\",\r\n                \"salary\": \"92,000\",\r\n                \"type\": \"Full-time\",\r\n                \"description\": \"This is an example internship description.\",\r\n                \"title\": \"Software Engineering Intern\",\r\n                \"id\": \"3a9f68e1-096b-4aef-a977-4c4bcd21b648\",\r\n                \"createdAt\": \"2025-01-17T16:04:34.188Z\",\r\n                \"updatedAt\": \"2025-01-17T16:04:34.188Z\"\r\n            },\r\n            \"motivationText\": \"The company aligns with my profile\",\r\n            \"id\": \"f2b42316-3717-49f7-be4b-bddf5b623500\",\r\n            \"createdAt\": \"2025-01-18T12:53:08.949Z\",\r\n            \"updatedAt\": \"2025-01-18T12:53:08.949Z\"\r\n        },\r\n        {\r\n            \"status\": \"Applied\",\r\n            \"student\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"internship\": {\r\n                \"company\": {\r\n                    \"image\": null,\r\n                    \"id\": 9,\r\n                    \"fullName\": \"Software Systems\",\r\n                    \"role\": {\r\n                        \"id\": 3,\r\n                        \"name\": \"Company\",\r\n                        \"__entity\": \"RoleEntity\"\r\n                    },\r\n                    \"status\": {\r\n                        \"id\": 2,\r\n                        \"name\": \"Inactive\",\r\n                        \"__entity\": \"StatusEntity\"\r\n                    },\r\n                    \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n                    \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n                    \"deletedAt\": null,\r\n                    \"gender\": null,\r\n                    \"phoneNumber\": \"+39123456789\",\r\n                    \"aboutYou\": null,\r\n                    \"address\": \"Street 123, Milan, Italy\",\r\n                    \"university\": null,\r\n                    \"personalEmail\": null,\r\n                    \"attributes\": null\r\n                },\r\n                \"optionalSkills\": \"React\",\r\n                \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n                \"endDate\": \"2023-12-31\",\r\n                \"startDate\": \"2023-06-01\",\r\n                \"duration\": \"6 months\",\r\n                \"salary\": \"92,000\",\r\n                \"type\": \"Full-time\",\r\n                \"description\": \"This is an example internship description.\",\r\n                \"title\": \"Software Engineering Intern\",\r\n                \"id\": \"3b8b6ed5-23cb-4675-9787-a532d296adf2\",\r\n                \"createdAt\": \"2025-01-25T17:13:59.483Z\",\r\n                \"updatedAt\": \"2025-01-25T17:13:59.483Z\"\r\n            },\r\n            \"motivationText\": \"The company aligns with my profile\",\r\n            \"id\": \"880aba2e-4444-40f4-a5ca-e3dc7c001f00\",\r\n            \"createdAt\": \"2025-01-25T17:14:09.496Z\",\r\n            \"updatedAt\": \"2025-01-25T17:14:09.496Z\"\r\n        },\r\n        {\r\n            \"status\": null,\r\n            \"student\": null,\r\n            \"internship\": null,\r\n            \"motivationText\": null,\r\n            \"id\": \"7326080a-0801-4ffa-b9c6-526bbfb154fe\",\r\n            \"createdAt\": \"2025-01-18T13:25:45.028Z\",\r\n            \"updatedAt\": \"2025-01-18T13:25:45.028Z\"\r\n        },\r\n        {\r\n            \"status\": null,\r\n            \"student\": null,\r\n            \"internship\": null,\r\n            \"motivationText\": null,\r\n            \"id\": \"80acbf97-843f-4d44-bb53-ef8cc77e826a\",\r\n            \"createdAt\": \"2025-01-18T13:25:43.618Z\",\r\n            \"updatedAt\": \"2025-01-18T13:25:43.618Z\"\r\n        },\r\n        {\r\n            \"status\": null,\r\n            \"student\": null,\r\n            \"internship\": null,\r\n            \"motivationText\": null,\r\n            \"id\": \"5610fce8-1a3e-4ba0-b061-33857e096cc3\",\r\n            \"createdAt\": \"2025-01-18T13:24:34.262Z\",\r\n            \"updatedAt\": \"2025-01-18T13:24:34.262Z\"\r\n        },\r\n        {\r\n            \"status\": null,\r\n            \"student\": null,\r\n            \"internship\": null,\r\n            \"motivationText\": null,\r\n            \"id\": \"291d35ef-ba6a-4625-85c4-c3479b0ca2b0\",\r\n            \"createdAt\": \"2025-01-18T13:24:08.775Z\",\r\n            \"updatedAt\": \"2025-01-18T13:24:08.775Z\"\r\n        }\r\n    ],\r\n    \"hasNextPage\": false\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Applications by company",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo2LCJpYXQiOjE3MzcyMDgyNDUsImV4cCI6MTczNzIwOTE0NX0.mH5i4EIrdXLr665n1HuirFVkqjWSw9a2HU1BZ_2yEgk",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/applications/company/9",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"applications",
+						"company",
+						"9"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Applications by company",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/applications/company/9",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"applications",
+								"company",
+								"9"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "[\r\n    {\r\n        \"status\": \"Applied\",\r\n        \"student\": {\r\n            \"cv_link\": null,\r\n            \"cv\": null,\r\n            \"image\": null,\r\n            \"id\": 6,\r\n            \"fullName\": \"John Doe\",\r\n            \"role\": {\r\n                \"id\": 2,\r\n                \"name\": \"User\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": \"Male\",\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": \"Student looking for an internship\",\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": \"Politecnico di Milano\",\r\n            \"personalEmail\": \"example@personal.com\",\r\n            \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n        },\r\n        \"internship\": {\r\n            \"company\": {\r\n                \"cv_link\": null,\r\n                \"cv\": null,\r\n                \"image\": null,\r\n                \"id\": 9,\r\n                \"fullName\": \"Software Systems\",\r\n                \"role\": {\r\n                    \"id\": 3,\r\n                    \"name\": \"Company\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n                \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": null,\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": null,\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": null,\r\n                \"personalEmail\": null,\r\n                \"attributes\": null\r\n            },\r\n            \"optionalSkills\": \"React\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"3b8b6ed5-23cb-4675-9787-a532d296adf2\",\r\n            \"createdAt\": \"2025-01-25T17:13:59.483Z\",\r\n            \"updatedAt\": \"2025-01-25T17:13:59.483Z\"\r\n        },\r\n        \"motivationText\": \"The company aligns with my profile\",\r\n        \"id\": \"880aba2e-4444-40f4-a5ca-e3dc7c001f00\",\r\n        \"createdAt\": \"2025-01-25T17:14:09.496Z\",\r\n        \"updatedAt\": \"2025-01-25T17:14:09.496Z\"\r\n    },\r\n    {\r\n        \"status\": \"Applied\",\r\n        \"student\": {\r\n            \"cv_link\": null,\r\n            \"cv\": null,\r\n            \"image\": null,\r\n            \"id\": 6,\r\n            \"fullName\": \"John Doe\",\r\n            \"role\": {\r\n                \"id\": 2,\r\n                \"name\": \"User\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": \"Male\",\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": \"Student looking for an internship\",\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": \"Politecnico di Milano\",\r\n            \"personalEmail\": \"example@personal.com\",\r\n            \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n        },\r\n        \"internship\": {\r\n            \"company\": {\r\n                \"cv_link\": null,\r\n                \"cv\": null,\r\n                \"image\": null,\r\n                \"id\": 9,\r\n                \"fullName\": \"Software Systems\",\r\n                \"role\": {\r\n                    \"id\": 3,\r\n                    \"name\": \"Company\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n                \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": null,\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": null,\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": null,\r\n                \"personalEmail\": null,\r\n                \"attributes\": null\r\n            },\r\n            \"optionalSkills\": \"React\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"3b8b6ed5-23cb-4675-9787-a532d296adf2\",\r\n            \"createdAt\": \"2025-01-25T17:13:59.483Z\",\r\n            \"updatedAt\": \"2025-01-25T17:13:59.483Z\"\r\n        },\r\n        \"motivationText\": \"The company aligns with my profile\",\r\n        \"id\": \"6ad6b0da-6c54-4656-9556-e901b16d7ddb\",\r\n        \"createdAt\": \"2025-01-27T14:44:48.046Z\",\r\n        \"updatedAt\": \"2025-01-27T14:44:48.046Z\"\r\n    }\r\n]"
+				}
+			]
+		},
+		{
+			"name": "Get Students by University",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo3LCJpYXQiOjE3MzcyMTAxNDksImV4cCI6MTczNzIxMTA0OX0.qmZ8Rku_PPHBuhmLnuGaZu79Sf3MINR0U7CWWfX-T84",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"university\": \"Politecnico di Milano\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/users/university",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"university"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Students by University",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"university\": \"Politecnico di Milano\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/users/university",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"university"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "[\r\n    {\r\n        \"image\": null,\r\n        \"id\": 6,\r\n        \"fullName\": \"John Doe\",\r\n        \"role\": {\r\n            \"id\": 2,\r\n            \"name\": \"User\",\r\n            \"__entity\": \"RoleEntity\"\r\n        },\r\n        \"status\": {\r\n            \"id\": 2,\r\n            \"name\": \"Inactive\",\r\n            \"__entity\": \"StatusEntity\"\r\n        },\r\n        \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n        \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n        \"deletedAt\": null,\r\n        \"gender\": \"Male\",\r\n        \"phoneNumber\": \"+39123456789\",\r\n        \"aboutYou\": \"Student looking for an internship\",\r\n        \"address\": \"Street 123, Milan, Italy\",\r\n        \"university\": \"Politecnico di Milano\",\r\n        \"personalEmail\": \"example@personal.com\",\r\n        \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n    },\r\n    {\r\n        \"image\": null,\r\n        \"id\": 7,\r\n        \"fullName\": \"John Doe\",\r\n        \"role\": {\r\n            \"id\": 2,\r\n            \"name\": \"User\",\r\n            \"__entity\": \"RoleEntity\"\r\n        },\r\n        \"status\": {\r\n            \"id\": 2,\r\n            \"name\": \"Inactive\",\r\n            \"__entity\": \"StatusEntity\"\r\n        },\r\n        \"createdAt\": \"2025-01-22T18:48:18.715Z\",\r\n        \"updatedAt\": \"2025-01-22T18:48:18.715Z\",\r\n        \"deletedAt\": null,\r\n        \"gender\": \"Male\",\r\n        \"phoneNumber\": \"+39123456789\",\r\n        \"aboutYou\": \"Student looking for an internship\",\r\n        \"address\": \"Street 123, Milan, Italy\",\r\n        \"university\": \"Politecnico di Milano\",\r\n        \"personalEmail\": \"example@personal.com\",\r\n        \"attributes\": \"Software Engineer, Python, NodeJs, React, JavaScript, Italian, English\"\r\n    }\r\n]"
+				}
+			]
+		},
+		{
+			"name": "Create a Complaint",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo4LCJpYXQiOjE3MzcyMTE5MTQsImV4cCI6MTczNzIxMjgxNH0.ekRm9c4NrApLw9jsy-SQzJGTzG2XWlZ3LNSQ4WjuHs4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"Complaint 1\",\r\n  \"description\": \"There was a problem with the internship.\",\r\n  \"application\": {\r\n    \"id\": \"11d2c13b-fac5-4f8c-b4fe-52844bbd9ebf\"\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/complaints",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"complaints"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Create a Complaint",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"Complaint 1\",\r\n  \"description\": \"There was a problem with the internship.\",\r\n  \"application\": {\r\n    \"id\": \"11d2c13b-fac5-4f8c-b4fe-52844bbd9ebf\"\r\n  }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/complaints",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"complaints"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"title\": \"Complaint 1\",\r\n    \"application\": {\r\n        \"status\": null,\r\n        \"student\": {\r\n            \"image\": null,\r\n            \"id\": 6,\r\n            \"fullName\": \"John Doe\",\r\n            \"role\": {\r\n                \"id\": 2\r\n            },\r\n            \"status\": {\r\n                \"id\": 2\r\n            },\r\n            \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": \"Male\",\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": \"Student looking for an internship\",\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": \"Politecnico di Milano\",\r\n            \"personalEmail\": \"example@personal.com\",\r\n            \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n        },\r\n        \"internship\": {\r\n            \"company\": {\r\n                \"image\": null,\r\n                \"id\": 5,\r\n                \"fullName\": \"Software Systems\",\r\n                \"role\": {\r\n                    \"id\": 3\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2\r\n                },\r\n                \"createdAt\": \"2025-01-17T16:04:02.847Z\",\r\n                \"updatedAt\": \"2025-01-17T16:04:02.847Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": null,\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": null,\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": null,\r\n                \"personalEmail\": null,\r\n                \"attributes\": null\r\n            },\r\n            \"optionalSkills\": \"AWS, Docker\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"3a9f68e1-096b-4aef-a977-4c4bcd21b648\",\r\n            \"createdAt\": \"2025-01-17T16:04:34.188Z\",\r\n            \"updatedAt\": \"2025-01-17T16:04:34.188Z\"\r\n        },\r\n        \"motivationText\": \"The company aligns with my profile\",\r\n        \"id\": \"11d2c13b-fac5-4f8c-b4fe-52844bbd9ebf\",\r\n        \"createdAt\": \"2025-01-18T13:25:39.360Z\",\r\n        \"updatedAt\": \"2025-01-18T13:25:39.360Z\"\r\n    },\r\n    \"description\": \"There was a problem with the internship.\",\r\n    \"id\": \"06dbdf94-ec2f-4f80-8c37-bc6e82fdb5b1\",\r\n    \"createdAt\": \"2025-01-25T17:55:10.137Z\",\r\n    \"updatedAt\": \"2025-01-25T17:55:10.137Z\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Create a Questionnaire for an Application",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo4LCJpYXQiOjE3MzcyMTE5MTQsImV4cCI6MTczNzIxMjgxNH0.ekRm9c4NrApLw9jsy-SQzJGTzG2XWlZ3LNSQ4WjuHs4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"application\": {\r\n    \"id\": \"11d2c13b-fac5-4f8c-b4fe-52844bbd9ebf\"\r\n  },\r\n  \"name\": \"Technical test\",\r\n  \"link\": \"https://www.codility.com/\",\r\n  \"passed\": false\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/questionnaires",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"questionnaires"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Create a Questionnaire for an Application",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"application\": {\r\n    \"id\": \"11d2c13b-fac5-4f8c-b4fe-52844bbd9ebf\"\r\n  },\r\n  \"name\": \"Technical test\",\r\n  \"link\": \"https://www.codility.com/\",\r\n  \"passed\": false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/questionnaires",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"questionnaires"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"application\": {\r\n        \"status\": null,\r\n        \"student\": {\r\n            \"image\": null,\r\n            \"id\": 6,\r\n            \"fullName\": \"John Doe\",\r\n            \"role\": {\r\n                \"id\": 2\r\n            },\r\n            \"status\": {\r\n                \"id\": 2\r\n            },\r\n            \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": \"Male\",\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": \"Student looking for an internship\",\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": \"Politecnico di Milano\",\r\n            \"personalEmail\": \"example@personal.com\",\r\n            \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n        },\r\n        \"internship\": {\r\n            \"company\": {\r\n                \"image\": null,\r\n                \"id\": 5,\r\n                \"fullName\": \"Software Systems\",\r\n                \"role\": {\r\n                    \"id\": 3\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2\r\n                },\r\n                \"createdAt\": \"2025-01-17T16:04:02.847Z\",\r\n                \"updatedAt\": \"2025-01-17T16:04:02.847Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": null,\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": null,\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": null,\r\n                \"personalEmail\": null,\r\n                \"attributes\": null\r\n            },\r\n            \"optionalSkills\": \"AWS, Docker\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"3a9f68e1-096b-4aef-a977-4c4bcd21b648\",\r\n            \"createdAt\": \"2025-01-17T16:04:34.188Z\",\r\n            \"updatedAt\": \"2025-01-17T16:04:34.188Z\"\r\n        },\r\n        \"motivationText\": \"The company aligns with my profile\",\r\n        \"id\": \"11d2c13b-fac5-4f8c-b4fe-52844bbd9ebf\",\r\n        \"createdAt\": \"2025-01-18T13:25:39.360Z\",\r\n        \"updatedAt\": \"2025-01-18T13:25:39.360Z\"\r\n    },\r\n    \"passed\": false,\r\n    \"link\": \"https://www.codility.com/\",\r\n    \"name\": \"Technical test\",\r\n    \"id\": \"100e8d3e-5a83-48a6-af3b-3e34783fc7e2\",\r\n    \"createdAt\": \"2025-01-25T17:55:04.590Z\",\r\n    \"updatedAt\": \"2025-01-25T17:55:04.590Z\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Create an Interview for an Application",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo4LCJpYXQiOjE3MzcyMTE5MTQsImV4cCI6MTczNzIxMjgxNH0.ekRm9c4NrApLw9jsy-SQzJGTzG2XWlZ3LNSQ4WjuHs4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"application\": {\r\n    \"id\": \"11d2c13b-fac5-4f8c-b4fe-52844bbd9ebf\"\r\n  },\r\n  \"title\": \"Hiring Manager interview\",\r\n  \"link\": \"https://www.zoom.com/\",\r\n  \"location\": \"Remote\",\r\n  \"passed\": false\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/interviews",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"interviews"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Create an Interview for an Application",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"application\": {\r\n    \"id\": \"11d2c13b-fac5-4f8c-b4fe-52844bbd9ebf\"\r\n  },\r\n  \"title\": \"Hiring Manager interview\",\r\n  \"link\": \"https://www.zoom.com/\",\r\n  \"location\": \"Remote\",\r\n  \"passed\": false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/interviews",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"interviews"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"link\": \"https://www.zoom.com/\",\r\n    \"title\": \"Hiring Manager interview\",\r\n    \"application\": {\r\n        \"status\": null,\r\n        \"student\": {\r\n            \"image\": null,\r\n            \"id\": 6,\r\n            \"fullName\": \"John Doe\",\r\n            \"role\": {\r\n                \"id\": 2\r\n            },\r\n            \"status\": {\r\n                \"id\": 2\r\n            },\r\n            \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": \"Male\",\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": \"Student looking for an internship\",\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": \"Politecnico di Milano\",\r\n            \"personalEmail\": \"example@personal.com\",\r\n            \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n        },\r\n        \"internship\": {\r\n            \"company\": {\r\n                \"image\": null,\r\n                \"id\": 5,\r\n                \"fullName\": \"Software Systems\",\r\n                \"role\": {\r\n                    \"id\": 3\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2\r\n                },\r\n                \"createdAt\": \"2025-01-17T16:04:02.847Z\",\r\n                \"updatedAt\": \"2025-01-17T16:04:02.847Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": null,\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": null,\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": null,\r\n                \"personalEmail\": null,\r\n                \"attributes\": null\r\n            },\r\n            \"optionalSkills\": \"AWS, Docker\",\r\n            \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n            \"endDate\": \"2023-12-31\",\r\n            \"startDate\": \"2023-06-01\",\r\n            \"duration\": \"6 months\",\r\n            \"salary\": \"92,000\",\r\n            \"type\": \"Full-time\",\r\n            \"description\": \"This is an example internship description.\",\r\n            \"title\": \"Software Engineering Intern\",\r\n            \"id\": \"3a9f68e1-096b-4aef-a977-4c4bcd21b648\",\r\n            \"createdAt\": \"2025-01-17T16:04:34.188Z\",\r\n            \"updatedAt\": \"2025-01-17T16:04:34.188Z\"\r\n        },\r\n        \"motivationText\": \"The company aligns with my profile\",\r\n        \"id\": \"11d2c13b-fac5-4f8c-b4fe-52844bbd9ebf\",\r\n        \"createdAt\": \"2025-01-18T13:25:39.360Z\",\r\n        \"updatedAt\": \"2025-01-18T13:25:39.360Z\"\r\n    },\r\n    \"passed\": false,\r\n    \"location\": \"Remote\",\r\n    \"id\": \"325f2c0c-9f30-40ba-bf6e-b4ca65f6c12b\",\r\n    \"createdAt\": \"2025-01-25T17:55:16.222Z\",\r\n    \"updatedAt\": \"2025-01-25T17:55:16.222Z\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Application (Company accepts student)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"status\": \"Qualified\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/applications/6bd89f54-4606-40a3-a4c4-1e00c5eb7d7e",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"applications",
+						"6bd89f54-4606-40a3-a4c4-1e00c5eb7d7e"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Update Application (Company accepts student)",
+					"originalRequest": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"status\": \"Qualified\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/applications/6bd89f54-4606-40a3-a4c4-1e00c5eb7d7e",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"applications",
+								"6bd89f54-4606-40a3-a4c4-1e00c5eb7d7e"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"Qualified\",\r\n    \"motivationText\": null,\r\n    \"id\": \"6bd89f54-4606-40a3-a4c4-1e00c5eb7d7e\",\r\n    \"createdAt\": \"2025-01-22T16:51:03.264Z\",\r\n    \"updatedAt\": \"2025-01-25T17:55:25.907Z\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Application (Student accepts the offer)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"status\": \"Accepted\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/applications/6bd89f54-4606-40a3-a4c4-1e00c5eb7d7e",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"applications",
+						"6bd89f54-4606-40a3-a4c4-1e00c5eb7d7e"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Update Application (Student accepts the offer)",
+					"originalRequest": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"status\": \"Accepted\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/applications/6bd89f54-4606-40a3-a4c4-1e00c5eb7d7e",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"applications",
+								"6bd89f54-4606-40a3-a4c4-1e00c5eb7d7e"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"Accepted\",\r\n    \"motivationText\": null,\r\n    \"id\": \"6bd89f54-4606-40a3-a4c4-1e00c5eb7d7e\",\r\n    \"createdAt\": \"2025-01-22T16:51:03.264Z\",\r\n    \"updatedAt\": \"2025-01-25T17:55:32.808Z\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Create a Feedback",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo4LCJpYXQiOjE3MzcyMTE5MTQsImV4cCI6MTczNzIxMjgxNH0.ekRm9c4NrApLw9jsy-SQzJGTzG2XWlZ3LNSQ4WjuHs4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"user\": {\r\n    \"id\": 6\r\n  },\r\n  \"title\": \"I like the app\",\r\n  \"description\": \"Its easy to use, fast\",\r\n  \"rating\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/feedbacks",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"feedbacks"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Create a Feedback",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"user\": {\r\n    \"id\": 6\r\n  },\r\n  \"title\": \"I like the app\",\r\n  \"description\": \"Its easy to use, fast\",\r\n  \"rating\": 5\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/feedbacks",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"feedbacks"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"user\": {\r\n        \"image\": null,\r\n        \"id\": 6,\r\n        \"fullName\": \"John Doe\",\r\n        \"role\": {\r\n            \"id\": 2\r\n        },\r\n        \"status\": {\r\n            \"id\": 2\r\n        },\r\n        \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n        \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n        \"deletedAt\": null,\r\n        \"gender\": \"Male\",\r\n        \"phoneNumber\": \"+39123456789\",\r\n        \"aboutYou\": \"Student looking for an internship\",\r\n        \"address\": \"Street 123, Milan, Italy\",\r\n        \"university\": \"Politecnico di Milano\",\r\n        \"personalEmail\": \"example@personal.com\",\r\n        \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n    },\r\n    \"rating\": 5,\r\n    \"description\": \"Its easy to use, fast\",\r\n    \"title\": \"I like the app\",\r\n    \"id\": \"887ed3e2-afca-4099-8b1f-56250c52e5cc\",\r\n    \"createdAt\": \"2025-01-25T17:55:38.547Z\",\r\n    \"updatedAt\": \"2025-01-25T17:55:38.547Z\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Feedbacks",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo4LCJpYXQiOjE3MzcyMTE5MTQsImV4cCI6MTczNzIxMjgxNH0.ekRm9c4NrApLw9jsy-SQzJGTzG2XWlZ3LNSQ4WjuHs4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/feedbacks",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"feedbacks"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Feedbacks",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/feedbacks",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"feedbacks"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"data\": [\r\n        {\r\n            \"user\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"rating\": 5,\r\n            \"description\": \"Its easy to use, fast\",\r\n            \"title\": \"I like the app\",\r\n            \"id\": \"839e46e9-e2b6-4721-89da-482277dd82ca\",\r\n            \"createdAt\": \"2025-01-22T18:44:11.233Z\",\r\n            \"updatedAt\": \"2025-01-22T18:44:11.233Z\"\r\n        },\r\n        {\r\n            \"user\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"rating\": 5,\r\n            \"description\": \"Its easy to use, fast\",\r\n            \"title\": \"I like the app\",\r\n            \"id\": \"de69d95e-134d-4554-a359-60752b624477\",\r\n            \"createdAt\": \"2025-01-22T19:08:26.137Z\",\r\n            \"updatedAt\": \"2025-01-22T19:08:26.137Z\"\r\n        },\r\n        {\r\n            \"user\": {\r\n                \"image\": null,\r\n                \"id\": 6,\r\n                \"fullName\": \"John Doe\",\r\n                \"role\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"User\",\r\n                    \"__entity\": \"RoleEntity\"\r\n                },\r\n                \"status\": {\r\n                    \"id\": 2,\r\n                    \"name\": \"Inactive\",\r\n                    \"__entity\": \"StatusEntity\"\r\n                },\r\n                \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n                \"deletedAt\": null,\r\n                \"gender\": \"Male\",\r\n                \"phoneNumber\": \"+39123456789\",\r\n                \"aboutYou\": \"Student looking for an internship\",\r\n                \"address\": \"Street 123, Milan, Italy\",\r\n                \"university\": \"Politecnico di Milano\",\r\n                \"personalEmail\": \"example@personal.com\",\r\n                \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n            },\r\n            \"rating\": 5,\r\n            \"description\": \"Its easy to use, fast\",\r\n            \"title\": \"I like the app\",\r\n            \"id\": \"887ed3e2-afca-4099-8b1f-56250c52e5cc\",\r\n            \"createdAt\": \"2025-01-25T17:55:38.547Z\",\r\n            \"updatedAt\": \"2025-01-25T17:55:38.547Z\"\r\n        }\r\n    ],\r\n    \"hasNextPage\": false\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Recommendations",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo4LCJpYXQiOjE3MzcyMTE5MTQsImV4cCI6MTczNzIxMjgxNH0.ekRm9c4NrApLw9jsy-SQzJGTzG2XWlZ3LNSQ4WjuHs4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/recommendations/generate/7",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"recommendations",
+						"generate",
+						"7"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Recommendations",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/recommendations/generate/7",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recommendations",
+								"generate",
+								"7"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "[\r\n    {\r\n        \"company\": {\r\n            \"image\": null,\r\n            \"id\": 5,\r\n            \"fullName\": \"Software Systems\",\r\n            \"role\": {\r\n                \"id\": 3,\r\n                \"name\": \"Company\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-17T16:04:02.847Z\",\r\n            \"updatedAt\": \"2025-01-17T16:04:02.847Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": null,\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": null,\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": null,\r\n            \"personalEmail\": null,\r\n            \"attributes\": null\r\n        },\r\n        \"optionalSkills\": \"AWS, Docker\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"3a9f68e1-096b-4aef-a977-4c4bcd21b648\",\r\n        \"createdAt\": \"2025-01-17T16:04:34.188Z\",\r\n        \"updatedAt\": \"2025-01-17T16:04:34.188Z\",\r\n        \"matchPercentage\": 100\r\n    },\r\n    {\r\n        \"company\": {\r\n            \"image\": null,\r\n            \"id\": 5,\r\n            \"fullName\": \"Software Systems\",\r\n            \"role\": {\r\n                \"id\": 3,\r\n                \"name\": \"Company\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-17T16:04:02.847Z\",\r\n            \"updatedAt\": \"2025-01-17T16:04:02.847Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": null,\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": null,\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": null,\r\n            \"personalEmail\": null,\r\n            \"attributes\": null\r\n        },\r\n        \"optionalSkills\": \"AWS, Docker\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"d5f6a24d-85e9-46a6-b5ac-394b4d3c7870\",\r\n        \"createdAt\": \"2025-01-18T11:33:49.170Z\",\r\n        \"updatedAt\": \"2025-01-18T11:33:49.170Z\",\r\n        \"matchPercentage\": 100\r\n    },\r\n    {\r\n        \"company\": {\r\n            \"image\": null,\r\n            \"id\": 6,\r\n            \"fullName\": \"John Doe\",\r\n            \"role\": {\r\n                \"id\": 2,\r\n                \"name\": \"User\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": \"Male\",\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": \"Student looking for an internship\",\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": \"Politecnico di Milano\",\r\n            \"personalEmail\": \"example@personal.com\",\r\n            \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n        },\r\n        \"optionalSkills\": \"AWS, Docker\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"f2e4741b-38fe-4ad0-85ca-5a4fa9c07ae2\",\r\n        \"createdAt\": \"2025-01-22T16:49:46.489Z\",\r\n        \"updatedAt\": \"2025-01-22T16:49:46.489Z\",\r\n        \"matchPercentage\": 100\r\n    },\r\n    {\r\n        \"company\": {\r\n            \"image\": null,\r\n            \"id\": 6,\r\n            \"fullName\": \"John Doe\",\r\n            \"role\": {\r\n                \"id\": 2,\r\n                \"name\": \"User\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": \"Male\",\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": \"Student looking for an internship\",\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": \"Politecnico di Milano\",\r\n            \"personalEmail\": \"example@personal.com\",\r\n            \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n        },\r\n        \"optionalSkills\": \"AWS, Docker\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"5b815dd1-a1a1-4a44-b107-c4f728584354\",\r\n        \"createdAt\": \"2025-01-22T18:49:11.294Z\",\r\n        \"updatedAt\": \"2025-01-22T18:49:11.294Z\",\r\n        \"matchPercentage\": 75\r\n    },\r\n    {\r\n        \"company\": {\r\n            \"image\": null,\r\n            \"id\": 6,\r\n            \"fullName\": \"John Doe\",\r\n            \"role\": {\r\n                \"id\": 2,\r\n                \"name\": \"User\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": \"Male\",\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": \"Student looking for an internship\",\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": \"Politecnico di Milano\",\r\n            \"personalEmail\": \"example@personal.com\",\r\n            \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n        },\r\n        \"optionalSkills\": \"Docker\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"7cb3ec5b-aed0-429b-81e3-90d3361949e3\",\r\n        \"createdAt\": \"2025-01-22T19:06:27.150Z\",\r\n        \"updatedAt\": \"2025-01-22T19:06:27.150Z\",\r\n        \"matchPercentage\": 75\r\n    },\r\n    {\r\n        \"company\": {\r\n            \"image\": null,\r\n            \"id\": 6,\r\n            \"fullName\": \"John Doe\",\r\n            \"role\": {\r\n                \"id\": 2,\r\n                \"name\": \"User\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": \"Male\",\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": \"Student looking for an internship\",\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": \"Politecnico di Milano\",\r\n            \"personalEmail\": \"example@personal.com\",\r\n            \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n        },\r\n        \"optionalSkills\": \"React\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"f960512d-8cba-45c7-b446-d2489b94b4e0\",\r\n        \"createdAt\": \"2025-01-22T19:07:00.610Z\",\r\n        \"updatedAt\": \"2025-01-22T19:07:00.610Z\",\r\n        \"matchPercentage\": 75\r\n    },\r\n    {\r\n        \"company\": {\r\n            \"image\": null,\r\n            \"id\": 9,\r\n            \"fullName\": \"Software Systems\",\r\n            \"role\": {\r\n                \"id\": 3,\r\n                \"name\": \"Company\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n            \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": null,\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": null,\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": null,\r\n            \"personalEmail\": null,\r\n            \"attributes\": null\r\n        },\r\n        \"optionalSkills\": \"React\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"3b8b6ed5-23cb-4675-9787-a532d296adf2\",\r\n        \"createdAt\": \"2025-01-25T17:13:59.483Z\",\r\n        \"updatedAt\": \"2025-01-25T17:13:59.483Z\",\r\n        \"matchPercentage\": 75\r\n    },\r\n    {\r\n        \"company\": {\r\n            \"image\": null,\r\n            \"id\": 6,\r\n            \"fullName\": \"John Doe\",\r\n            \"role\": {\r\n                \"id\": 2,\r\n                \"name\": \"User\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": \"Male\",\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": \"Student looking for an internship\",\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": \"Politecnico di Milano\",\r\n            \"personalEmail\": \"example@personal.com\",\r\n            \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n        },\r\n        \"optionalSkills\": \"AWS, Docker\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs, Django, Docker\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"e4c7d255-2255-4fa8-93e0-e1c3127d6c43\",\r\n        \"createdAt\": \"2025-01-22T18:49:07.410Z\",\r\n        \"updatedAt\": \"2025-01-22T18:49:07.410Z\",\r\n        \"matchPercentage\": 60\r\n    }\r\n]"
+				}
+			]
+		},
+		{
+			"name": "Get Recommendations of Optional Skills",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjo4LCJpYXQiOjE3MzcyMTE5MTQsImV4cCI6MTczNzIxMjgxNH0.ekRm9c4NrApLw9jsy-SQzJGTzG2XWlZ3LNSQ4WjuHs4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/v1/recommendations/generate-optional/7",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"recommendations",
+						"generate-optional",
+						"7"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Recommendations of Optional Skills",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/recommendations/generate-optional/7",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recommendations",
+								"generate-optional",
+								"7"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "[\r\n    {\r\n        \"company\": {\r\n            \"image\": null,\r\n            \"id\": 6,\r\n            \"fullName\": \"John Doe\",\r\n            \"role\": {\r\n                \"id\": 2,\r\n                \"name\": \"User\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"updatedAt\": \"2025-01-18T12:46:55.983Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": \"Male\",\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": \"Student looking for an internship\",\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": \"Politecnico di Milano\",\r\n            \"personalEmail\": \"example@personal.com\",\r\n            \"attributes\": \"Software Engineer, Python, NodeJs, Italian, English\"\r\n        },\r\n        \"optionalSkills\": \"React\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"f960512d-8cba-45c7-b446-d2489b94b4e0\",\r\n        \"createdAt\": \"2025-01-22T19:07:00.610Z\",\r\n        \"updatedAt\": \"2025-01-22T19:07:00.610Z\",\r\n        \"matchPercentage\": 100\r\n    },\r\n    {\r\n        \"company\": {\r\n            \"image\": null,\r\n            \"id\": 9,\r\n            \"fullName\": \"Software Systems\",\r\n            \"role\": {\r\n                \"id\": 3,\r\n                \"name\": \"Company\",\r\n                \"__entity\": \"RoleEntity\"\r\n            },\r\n            \"status\": {\r\n                \"id\": 2,\r\n                \"name\": \"Inactive\",\r\n                \"__entity\": \"StatusEntity\"\r\n            },\r\n            \"createdAt\": \"2025-01-25T17:13:15.592Z\",\r\n            \"updatedAt\": \"2025-01-25T17:13:15.592Z\",\r\n            \"deletedAt\": null,\r\n            \"gender\": null,\r\n            \"phoneNumber\": \"+39123456789\",\r\n            \"aboutYou\": null,\r\n            \"address\": \"Street 123, Milan, Italy\",\r\n            \"university\": null,\r\n            \"personalEmail\": null,\r\n            \"attributes\": null\r\n        },\r\n        \"optionalSkills\": \"React\",\r\n        \"requiredSkills\": \"React, JavaScript, NodeJs, Django\",\r\n        \"endDate\": \"2023-12-31\",\r\n        \"startDate\": \"2023-06-01\",\r\n        \"duration\": \"6 months\",\r\n        \"salary\": \"92,000\",\r\n        \"type\": \"Full-time\",\r\n        \"description\": \"This is an example internship description.\",\r\n        \"title\": \"Software Engineering Intern\",\r\n        \"id\": \"3b8b6ed5-23cb-4675-9787-a532d296adf2\",\r\n        \"createdAt\": \"2025-01-25T17:13:59.483Z\",\r\n        \"updatedAt\": \"2025-01-25T17:13:59.483Z\",\r\n        \"matchPercentage\": 100\r\n    }\r\n]"
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwicm9sZSI6eyJpZCI6MiwibmFtZSI6IlVzZXIiLCJfX2VudGl0eSI6IlJvbGVFbnRpdHkifSwic2Vzc2lvbklkIjoxNywiaWF0IjoxNzM3MDM1ODA0LCJleHAiOjE3MzcwMzY3MDR9.6r_xec1Td055Kp8eFLZbiHzZyZq3ZvStsxz_wgIJI4w",
+			"type": "default"
+		}
+	]
+}
